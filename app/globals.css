@@ -30,6 +30,12 @@
   --color-gray-alpha-1000: #0000007c;
   --color-gray-alpha-1100: #0000009b;
   --color-gray-alpha-1200: #000000df;
+
+  /* The built-in CSS easings are too weak. These are the stronger variants —
+     they intentionally override Tailwind's `ease-out` / `ease-in-out`. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
@@ -51,5 +57,38 @@
 
   p {
     line-height: 1.65;
+  }
+}
+
+@layer components {
+  /* One-shot entrance. Stagger it with Tailwind's `delay-*` utilities, which
+     sit in the utilities layer and win over the transition shorthand here. */
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 400ms var(--ease-out),
+      transform 400ms var(--ease-out);
+  }
+
+  @starting-style {
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  /* Gentler, not zero: keep the fade, drop the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      transform: none;
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    @starting-style {
+      .reveal {
+        transform: none;
+      }
+    }
   }
 }

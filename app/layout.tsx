@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full bg-gray-200 max-w-2xl text-gray-1200  px-6 py-16 mx-auto flex flex-col">{children}</body>
     </html>
   );
 }
