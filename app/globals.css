@@ -5,14 +5,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre {
-  margin: 0;
-}
-p{
-  line-height: 1.65;
-}
-
-.light,:root {
+@theme {
   --color-gray-100: #fdfdfc;
   --color-gray-200: #fff;
   --color-gray-300: #f1f0ef;
@@ -37,9 +30,26 @@ p{
   --color-gray-alpha-1000: #0000007c;
   --color-gray-alpha-1100: #0000009b;
   --color-gray-alpha-1200: #000000df;
-  --ds-inset-border: inset 0 0 0 1px rgba(0,0,0,.08);
-  --ds-inset-border-light: inset 0 0 0 1px rgba(0,0,0,.08);
-  --scrollbar-color: rgba(0,0,0,.1);
-  --scrollbar-color-hover: rgba(0,0,0,.2);
-  --scrollbar-color-active: rgba(0,0,0,.3);
+}
+
+@layer base {
+  blockquote,
+  dd,
+  dl,
+  figure,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  hr,
+  p,
+  pre {
+    margin: 0;
+  }
+
+  p {
+    line-height: 1.65;
+  }
 }
