@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre {
+  margin: 0;
+}
+p{
+  line-height: 1.65;
+}
+
+.light,:root {
+  --color-gray-100: #fdfdfc;
+  --color-gray-200: #fff;
+  --color-gray-300: #f1f0ef;
+  --color-gray-400: #e9e9e7;
+  --color-gray-500: #e2e1de;
+  --color-gray-600: #dad9d6;
+  --color-gray-700: #cfceca;
+  --color-gray-800: #bcbbb5;
+  --color-gray-900: #8d8d86;
+  --color-gray-1000: #82827c;
+  --color-gray-1100: #63635e;
+  --color-gray-1200: #21201c;
+  --color-gray-alpha-100: #00000003;
+  --color-gray-alpha-200: #00000006;
+  --color-gray-alpha-300: #0000000f;
+  --color-gray-alpha-400: #00000017;
+  --color-gray-alpha-500: #0000001f;
+  --color-gray-alpha-600: #00000026;
+  --color-gray-alpha-700: #00000031;
+  --color-gray-alpha-800: #00000044;
+  --color-gray-alpha-900: #00000072;
+  --color-gray-alpha-1000: #0000007c;
+  --color-gray-alpha-1100: #0000009b;
+  --color-gray-alpha-1200: #000000df;
+  --ds-inset-border: inset 0 0 0 1px rgba(0,0,0,.08);
+  --ds-inset-border-light: inset 0 0 0 1px rgba(0,0,0,.08);
+  --scrollbar-color: rgba(0,0,0,.1);
+  --scrollbar-color-hover: rgba(0,0,0,.2);
+  --scrollbar-color-active: rgba(0,0,0,.3);
+}
