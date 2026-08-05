@@ -1,9 +1,8 @@
-"use client";
-
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { GithubLogoIcon, LinkSimpleIcon } from "@phosphor-icons/react";
+import { GithubLogoIcon, LinkSimpleIcon } from "@phosphor-icons/react/ssr";
 
+import Reveal from "@/app/components/ui/atoms/reveal";
 import { cn } from "@/app/lib/utils";
 
 export type ProjectImage = {
@@ -17,96 +16,108 @@ type ProjectShellProps = {
   description: string;
   githubLink?: string;
   liveLink?: string;
+  aboveFold?: boolean;
   images:
   | [ProjectImage]
   | [ProjectImage, ProjectImage]
   | [ProjectImage, ProjectImage, ProjectImage];
 };
 
-const revealDelays = ["delay-60", "delay-120", "delay-180"] as const;
+const revealDelays = [60, 120, 180] as const;
+const revealDelayClasses = ["delay-60", "delay-120", "delay-180"] as const;
 
-function getHeroAlign(
-  index: number,
-  layouts: ("icon" | "hero" | "full")[],
-): "left" | "right" {
-  const heroIndices = layouts.flatMap((layout, i) =>
-    layout === "hero" ? [i] : [],
-  );
-
-  if (heroIndices.length <= 1) {
-    return "left";
-  }
-
-  const heroPosition = heroIndices.indexOf(index);
-  return heroPosition % 2 === 0 ? "right" : "left";
-}
+const linkClass =
+  "rounded-sm text-gray-900 transition-[color,transform] duration-150 ease-out outline-offset-4 outline-gray-1200 hover:text-gray-1200 focus-visible:outline-2 active:scale-95";
 
 function ProjectImageCell({
   image,
   layout,
   delay,
+  delayClass,
   className,
-  heroAlign,
+  eager,
 }: {
   image: ProjectImage;
   layout: "icon" | "hero" | "full";
-  delay: string;
+  delay: number;
+  delayClass: string;
   className?: string;
-  heroAlign?: "left" | "right";
+  eager: boolean;
 }) {
+  const loading = eager ? "eager" : undefined;
+
   if (layout === "icon") {
-    return (
-      <div
-        className={cn(
-          "reveal flex min-h-96 items-center justify-center rounded-xl bg-gray-300 ",
-          delay,
-          className,
-        )}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          sizes="(min-width: 768px) 160px, 128px"
-          placeholder="blur"
-          className="w-32 drop-shadow-lg md:w-40"
-        />
-      </div>
+    const cell = (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        sizes="(min-width: 768px) 160px, 128px"
+        placeholder="blur"
+        loading={loading}
+        className="w-32 drop-shadow-lg md:w-40"
+      />
+    );
+
+    const cellClass = cn(
+      "flex min-h-96 items-center justify-center rounded-xl bg-gray-300",
+      className,
+    );
+
+    return eager ? (
+      <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
+    ) : (
+      <Reveal delay={delay} className={cellClass}>
+        {cell}
+      </Reveal>
     );
   }
 
   if (layout === "hero") {
-    return (
-      <div
-        className={cn(
-          "reveal relative min-h-96 overflow-hidden rounded-xl bg-gray-300",
-          delay,
-          className,
-        )}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          sizes="(min-width: 1088px) 800px, (min-width: 768px) 80vw, 100vw"
-          placeholder="blur"
-          className={cn(
-            "absolute top-14 h-auto w-[200%] max-w-none rounded-lg",
-            heroAlign === "right" ? "right-10" : "left-10",
-          )}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className={cn("reveal rounded-xl bg-gray-300 p-4", delay, className)}>
+    const cell = (
       <Image
         src={image.src}
         alt={image.alt}
-        sizes="(min-width: 1088px) 1000px, 100vw"
+        sizes="(min-width: 768px) 608px, calc(200vw - 96px)"
         placeholder="blur"
-        className="h-auto w-full rounded-lg"
+        loading={loading}
+        className="absolute top-14 left-10 h-auto w-[200%] max-w-none rounded-lg"
       />
-    </div>
+    );
+
+    const cellClass = cn(
+      "relative min-h-96 overflow-hidden rounded-xl bg-gray-300",
+      className,
+    );
+
+    return eager ? (
+      <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
+    ) : (
+      <Reveal delay={delay} className={cellClass}>
+        {cell}
+      </Reveal>
+    );
+  }
+
+  const cell = (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      // Full-bleed inside the 624px content column, less the cell's 16px padding.
+      sizes="(min-width: 672px) 592px, calc(100vw - 80px)"
+      placeholder="blur"
+      loading={loading}
+      className="h-auto w-full rounded-lg"
+    />
+  );
+
+  const cellClass = cn("rounded-xl bg-gray-300 p-4", className);
+
+  return eager ? (
+    <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
+  ) : (
+    <Reveal delay={delay} className={cellClass}>
+      {cell}
+    </Reveal>
   );
 }
 
@@ -128,6 +139,7 @@ export default function ProjectShell({
   description,
   githubLink,
   liveLink,
+  aboveFold = false,
   images,
 }: ProjectShellProps) {
   const defaultLayouts = getImageLayouts(images.length as 1 | 2 | 3);
@@ -139,24 +151,44 @@ export default function ProjectShell({
   const hasWideImage =
     !allFull && (images.length === 1 || images.length === 3);
 
+  const header = (
+    <>
+      <div className="flex items-center gap-2 text-gray-900">
+        <h2 className="text-[15px] font-normal">{title}</h2>
+        {githubLink ? (
+          <Link
+            href={githubLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title} source on GitHub`}
+            className={linkClass}
+          >
+            <GithubLogoIcon size={22} aria-hidden />
+          </Link>
+        ) : null}
+        {liveLink ? (
+          <Link
+            href={liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${title}`}
+            className={linkClass}
+          >
+            <LinkSimpleIcon size={22} aria-hidden />
+          </Link>
+        ) : null}
+      </div>
+      <p className="max-w-3xl text-gray-1200">{description}</p>
+    </>
+  );
+
   return (
     <section className="flex flex-col gap-6">
-      <div className="reveal flex flex-col gap-3">
-        <div className="flex items-center gap-2 text-gray-900">
-          <h2 className="text-[15px] font-normal">{title}</h2>
-          {githubLink ? (
-            <Link href={githubLink} target="_blank">
-              <GithubLogoIcon size={22} />
-            </Link>
-          ) : null}
-          {liveLink ? (
-            <Link href={liveLink} target="_blank">
-              <LinkSimpleIcon size={22} />
-            </Link>
-          ) : null}
-        </div>
-        <p className="max-w-3xl text-gray-1200">{description}</p>
-      </div>
+      {aboveFold ? (
+        <div className="reveal flex flex-col gap-3">{header}</div>
+      ) : (
+        <Reveal className="flex flex-col gap-3">{header}</Reveal>
+      )}
 
       <div
         className={cn(
@@ -171,12 +203,9 @@ export default function ProjectShell({
             key={image.alt}
             image={image}
             layout={layouts[index]}
-            heroAlign={
-              layouts[index] === "hero"
-                ? getHeroAlign(index, layouts)
-                : undefined
-            }
             delay={revealDelays[index]}
+            delayClass={revealDelayClasses[index]}
+            eager={aboveFold}
             className={hasWideImage && index === images.length - 1 ? "md:col-span-2" : undefined}
           />
         ))}

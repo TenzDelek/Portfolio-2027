@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import ProjectShell from "./components/ui/molecules/project-shell";
 import translationLogo from "@/public/projects/translation-tool/translation-logo.png";
 import translationLanding from "@/public/projects/translation-tool/translation-home.png";
@@ -13,17 +11,18 @@ import neykorText from "@/public/projects/neykor/Neykor-text.png";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-16">
-      <header className=" mb-4 flex flex-col items-start">
-        <Link href="/" className=" inline-block font-medium">Tenzin Delek</Link>
-        <p className=" font-medium leading-none text-gray-1100">Design Engineer</p>
+    <main className="mx-auto w-full max-w-2xl px-6 py-16">
+      <header className="reveal mb-4 flex flex-col items-start">
+        <h1 className="font-medium">Tenzin Delek</h1>
+        <p className="font-medium leading-none text-gray-1100">Design Engineer</p>
       </header>
-      <div className="mb-16">
-        <p>Tashi Delek, I am Tenzin, A Tibetan born and raised in India.</p>
-      </div>
+      <p className="reveal delay-60 mb-16">
+        Tashi Delek, I am Tenzin, A Tibetan born and raised in India.
+      </p>
 
       <div className="flex flex-col gap-16">
         <ProjectShell
+          aboveFold
           title="WeBuddhist Web"
           description="A web app for daily Buddhist practice, chants, and a bilingual scripture reader for studying canonical texts."
           githubLink="https://github.com/OpenPecha/WeBuddhist-app"
