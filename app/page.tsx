@@ -16,10 +16,14 @@ export default function Home() {
         <h1 className="font-medium">Tenzin Delek</h1>
         <p className="font-medium leading-none text-gray-1100">Design Engineer</p>
       </header>
-      <p className="reveal delay-60 mb-16">
-        Tashi Delek, I am Tenzin, A Tibetan born and raised in India.
-      </p>
-
+      <div className="reveal delay-60 space-y-4 mb-16">
+        <p>
+          Tashi Delek, I am Tenzin, a software engineer based in India. I am currently working at WeBuddhist.
+        </p>
+        <p>
+          This website is my Digital Garage on the internet, where I share my Crafts and writings about software development, specifically JavaScript, TypeScript and web technologies in general.
+        </p>
+      </div>
       <div className="flex flex-col gap-16">
         <ProjectShell
           aboveFold
@@ -64,6 +68,18 @@ export default function Home() {
           ]}
         />
 
+        <ProjectShell
+          title="My Land and My People"
+          description="A Creative project to learn advance motion and scrolling effect"
+          liveLink="https://my-land-and-my-people.vercel.app/"
+          images={[
+            {
+              kind: "video",
+              src: "/projects/myland/myland.mp4",
+              alt: "My Land and My People film preview",
+            },
+          ]}
+        />
       </div>
     </main>
   );

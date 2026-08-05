@@ -5,11 +5,22 @@ import { GithubLogoIcon, LinkSimpleIcon } from "@phosphor-icons/react/ssr";
 import Reveal from "@/app/components/ui/atoms/reveal";
 import { cn } from "@/app/lib/utils";
 
-export type ProjectImage = {
-  src: StaticImageData;
-  alt: string;
-  layout?: "icon" | "hero" | "full";
-};
+export type ProjectMedia =
+  | {
+    kind?: "image";
+    src: StaticImageData;
+    alt: string;
+    layout?: "icon" | "hero" | "full";
+  }
+  | {
+    kind: "video";
+    src: string;
+    alt: string;
+    layout?: "icon" | "hero" | "full";
+  };
+
+/** @deprecated Use ProjectMedia */
+export type ProjectImage = Extract<ProjectMedia, { kind?: "image" }>;
 
 type ProjectShellProps = {
   title: string;
@@ -18,9 +29,9 @@ type ProjectShellProps = {
   liveLink?: string;
   aboveFold?: boolean;
   images:
-  | [ProjectImage]
-  | [ProjectImage, ProjectImage]
-  | [ProjectImage, ProjectImage, ProjectImage];
+  | [ProjectMedia]
+  | [ProjectMedia, ProjectMedia]
+  | [ProjectMedia, ProjectMedia, ProjectMedia];
 };
 
 const revealDelays = [60, 120, 180] as const;
@@ -29,15 +40,83 @@ const revealDelayClasses = ["delay-60", "delay-120", "delay-180"] as const;
 const linkClass =
   "rounded-sm text-gray-900 transition-[color,transform] duration-150 ease-out outline-offset-4 outline-gray-1200 hover:text-gray-1200 focus-visible:outline-2 active:scale-95";
 
-function ProjectImageCell({
-  image,
+function ProjectMediaContent({
+  media,
+  layout,
+  loading,
+}: {
+  media: ProjectMedia;
+  layout: "icon" | "hero" | "full";
+  loading?: "eager" | "lazy";
+}) {
+  if (media.kind === "video") {
+    const videoClass =
+      layout === "icon"
+        ? "w-32 md:w-40"
+        : layout === "hero"
+          ? "absolute top-14 left-10 h-auto w-[200%] max-w-none rounded-lg"
+          : "h-auto w-full rounded-lg";
+
+    return (
+      <video
+        src={media.src}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-label={media.alt}
+        className={videoClass}
+      />
+    );
+  }
+
+  if (layout === "icon") {
+    return (
+      <Image
+        src={media.src}
+        alt={media.alt}
+        sizes="(min-width: 768px) 160px, 128px"
+        placeholder="blur"
+        loading={loading}
+        className="w-32 drop-shadow-lg md:w-40"
+      />
+    );
+  }
+
+  if (layout === "hero") {
+    return (
+      <Image
+        src={media.src}
+        alt={media.alt}
+        sizes="(min-width: 768px) 608px, calc(200vw - 96px)"
+        placeholder="blur"
+        loading={loading}
+        className="absolute top-14 left-10 h-auto w-[200%] max-w-none rounded-lg"
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={media.src}
+      alt={media.alt}
+      sizes="(min-width: 672px) 592px, calc(100vw - 80px)"
+      placeholder="blur"
+      loading={loading}
+      className="h-auto w-full rounded-lg"
+    />
+  );
+}
+
+function ProjectMediaCell({
+  media,
   layout,
   delay,
   delayClass,
   className,
   eager,
 }: {
-  image: ProjectImage;
+  media: ProjectMedia;
   layout: "icon" | "hero" | "full";
   delay: number;
   delayClass: string;
@@ -45,72 +124,22 @@ function ProjectImageCell({
   eager: boolean;
 }) {
   const loading = eager ? "eager" : undefined;
-
-  if (layout === "icon") {
-    const cell = (
-      <Image
-        src={image.src}
-        alt={image.alt}
-        sizes="(min-width: 768px) 160px, 128px"
-        placeholder="blur"
-        loading={loading}
-        className="w-32 drop-shadow-lg md:w-40"
-      />
-    );
-
-    const cellClass = cn(
-      "flex min-h-96 items-center justify-center rounded-xl bg-gray-300",
-      className,
-    );
-
-    return eager ? (
-      <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
-    ) : (
-      <Reveal delay={delay} className={cellClass}>
-        {cell}
-      </Reveal>
-    );
-  }
-
-  if (layout === "hero") {
-    const cell = (
-      <Image
-        src={image.src}
-        alt={image.alt}
-        sizes="(min-width: 768px) 608px, calc(200vw - 96px)"
-        placeholder="blur"
-        loading={loading}
-        className="absolute top-14 left-10 h-auto w-[200%] max-w-none rounded-lg"
-      />
-    );
-
-    const cellClass = cn(
-      "relative min-h-96 overflow-hidden rounded-xl bg-gray-300",
-      className,
-    );
-
-    return eager ? (
-      <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
-    ) : (
-      <Reveal delay={delay} className={cellClass}>
-        {cell}
-      </Reveal>
-    );
-  }
-
   const cell = (
-    <Image
-      src={image.src}
-      alt={image.alt}
-      // Full-bleed inside the 624px content column, less the cell's 16px padding.
-      sizes="(min-width: 672px) 592px, calc(100vw - 80px)"
-      placeholder="blur"
-      loading={loading}
-      className="h-auto w-full rounded-lg"
-    />
+    <ProjectMediaContent media={media} layout={layout} loading={loading} />
   );
 
-  const cellClass = cn("rounded-xl bg-gray-300 p-4", className);
+  const cellClass =
+    layout === "icon"
+      ? cn(
+        "flex min-h-96 items-center justify-center rounded-xl bg-gray-300",
+        className,
+      )
+      : layout === "hero"
+        ? cn(
+          "relative min-h-96 overflow-hidden rounded-xl bg-gray-300",
+          className,
+        )
+        : cn("rounded-xl bg-gray-300 p-1 sm:p-3", className);
 
   return eager ? (
     <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
@@ -198,10 +227,10 @@ export default function ProjectShell({
             : "flex flex-col",
         )}
       >
-        {images.map((image, index) => (
-          <ProjectImageCell
-            key={image.alt}
-            image={image}
+        {images.map((media, index) => (
+          <ProjectMediaCell
+            key={media.alt}
+            media={media}
             layout={layouts[index]}
             delay={revealDelays[index]}
             delayClass={revealDelayClasses[index]}
