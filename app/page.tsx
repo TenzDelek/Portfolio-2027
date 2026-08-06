@@ -15,6 +15,12 @@ import meditationOnboarding from "@/public/projects/meditation/meditation-1.png"
 import meditationEmotions from "@/public/projects/meditation/meditation-2.png";
 import meditationSession from "@/public/projects/meditation/meditation-3.png";
 import meditationQuotes from "@/public/projects/meditation/meditation-4.png";
+import tibcatHome from "@/public/projects/tibcat/tibcat-home.png";
+import tibcatAbout from "@/public/projects/tibcat/tibcat-about.png";
+import tibcatDashboard from "@/public/projects/tibcat/tibcat-dashboard.png";
+import monlamTranslate from "@/public/projects/monlam/monlam-translate.png";
+import monlamKeyboard from "@/public/projects/monlam/monlam-keyboard.png";
+import monlamExtension from "@/public/projects/monlam/monlam-extension.png";
 
 export default function Home() {
   return (
@@ -106,6 +112,25 @@ export default function Home() {
           images={[
             { src: neykorList, alt: "Neykor list screen", layout: "full" },
             { src: neykorText, alt: "Neykor text screen", layout: "full" },
+          ]}
+        />
+        <ProjectShell
+          title="TibCAT"
+          figmaLink="https://www.figma.com/design/Z7JhxbMUQKRTDy5GDTVK12/Tibetan-CAT-Tool?node-id=0-1&t=CkagclAtZ9KtSZ5F-1"
+          description="A computer assisted translation tool for Tibetan translators, segment by segment workspace with translation memory, machine translation suggestions, and real time collaboration."
+          images={[
+            { src: tibcatHome, alt: "TibCAT landing page", layout: "full" },
+            { src: tibcatAbout, alt: "TibCAT feature overview section", layout: "full" },
+            { src: tibcatDashboard, alt: "TibCAT translation workspace", layout: "full" },
+          ]}
+        />
+        <ProjectShell
+          title="Monlam AI : Product Icons"
+          description="A set of product icons for the Monlam suite, all built from the same offering bowl mark so translate, keyboard, and the browser extension read as one family."
+          images={[
+            { src: monlamTranslate, alt: "Monlam Translate icon", layout: "icon" },
+            { src: monlamKeyboard, alt: "Monlam Keyboard icon", layout: "icon" },
+            { src: monlamExtension, alt: "Monlam Extension icon", layout: "icon" },
           ]}
         />
       </div>
