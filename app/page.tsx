@@ -8,6 +8,9 @@ import webuddhistWeb from "@/public/projects/webuddhist-web/web-home.png";
 import webuddhistWebTextReader from "@/public/projects/webuddhist-web/web-text.png";
 import neykorList from "@/public/projects/neykor/Neykor-list.png";
 import neykorText from "@/public/projects/neykor/Neykor-text.png";
+import StudioHome from "@/public/projects/webuddhist-studio/studio-home.png";
+import StudioProject from "@/public/projects/webuddhist-studio/studio-slide.png";
+import StudioInside from "@/public/projects/webuddhist-studio/studio-inside.png";
 
 export default function Home() {
   return (
@@ -47,6 +50,18 @@ export default function Home() {
           ]}
         />
         <ProjectShell
+          title="WeBuddhist Studio"
+          description="A studio for creating and sharing Buddhist content, including text, audio, and video."
+          githubLink="https://github.com/OpenPecha/WeBuddhist-Studio"
+          liveLink="https://studio.webuddhist.com"
+          images={[
+            { src: StudioHome, alt: "WeBuddhist Studio home screen", layout: "full" },
+            { src: StudioInside, alt: "WeBuddhist Studio inside screen", layout: "full" },
+            { src: StudioProject, alt: "WeBuddhist Studio project screen", layout: "full" },
+
+          ]}
+        />
+        <ProjectShell
           title="Buddhist AI Studio"
           description="A translation workspace for Tibetan texts, parallel editing, real time collaboration, and annotation, built so translators can work on a root text and its translation side by side."
           githubLink="https://github.com/OpenPecha/buddhistAI-translation"
@@ -56,18 +71,6 @@ export default function Home() {
             { src: translationLanding, alt: "Buddhist AI Studio landing page" },
           ]}
         />
-
-        <ProjectShell
-          title="Neykor"
-          description="One stop access to detailed information about holy places, festivals, and sacred statues."
-          githubLink="https://github.com/MonlamAI/NeykorWeb"
-          liveLink="https://neykor.net/en"
-          images={[
-            { src: neykorList, alt: "Neykor list screen", layout: "full" },
-            { src: neykorText, alt: "Neykor text screen", layout: "full" },
-          ]}
-        />
-
         <ProjectShell
           title="My Land and My People"
           description="A Creative project to learn advance motion and scrolling effect"
@@ -78,6 +81,16 @@ export default function Home() {
               src: "/projects/myland/myland.mp4",
               alt: "My Land and My People film preview",
             },
+          ]}
+        />
+        <ProjectShell
+          title="Neykor"
+          description="One stop access to detailed information about holy places, festivals, and sacred statues."
+          githubLink="https://github.com/MonlamAI/NeykorWeb"
+          liveLink="https://neykor.net/en"
+          images={[
+            { src: neykorList, alt: "Neykor list screen", layout: "full" },
+            { src: neykorText, alt: "Neykor text screen", layout: "full" },
           ]}
         />
       </div>
