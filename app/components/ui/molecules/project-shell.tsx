@@ -1,6 +1,10 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { GithubLogoIcon, LinkSimpleIcon } from "@phosphor-icons/react/ssr";
+import {
+  FigmaLogoIcon,
+  GithubLogoIcon,
+  LinkSimpleIcon,
+} from "@phosphor-icons/react/ssr";
 
 import Reveal from "@/app/components/ui/atoms/reveal";
 import { cn } from "@/app/lib/utils";
@@ -27,15 +31,22 @@ type ProjectShellProps = {
   description: string;
   githubLink?: string;
   liveLink?: string;
+  figmaLink?: string;
   aboveFold?: boolean;
   images:
   | [ProjectMedia]
   | [ProjectMedia, ProjectMedia]
-  | [ProjectMedia, ProjectMedia, ProjectMedia];
+  | [ProjectMedia, ProjectMedia, ProjectMedia]
+  | [ProjectMedia, ProjectMedia, ProjectMedia, ProjectMedia];
 };
 
-const revealDelays = [60, 120, 180] as const;
-const revealDelayClasses = ["delay-60", "delay-120", "delay-180"] as const;
+const revealDelays = [60, 120, 180, 240] as const;
+const revealDelayClasses = [
+  "delay-60",
+  "delay-120",
+  "delay-180",
+  "delay-240",
+] as const;
 
 const linkClass =
   "rounded-sm text-gray-900 transition-[color,transform] duration-150 ease-out outline-offset-4 outline-gray-1200 hover:text-gray-1200 focus-visible:outline-2 active:scale-95";
@@ -151,7 +162,7 @@ function ProjectMediaCell({
 }
 
 function getImageLayouts(
-  count: 1 | 2 | 3,
+  count: 1 | 2 | 3 | 4,
 ): ("icon" | "hero" | "full")[] {
   switch (count) {
     case 1:
@@ -160,6 +171,8 @@ function getImageLayouts(
       return ["icon", "hero"];
     case 3:
       return ["icon", "hero", "full"];
+    case 4:
+      return ["full", "full", "full", "full"];
   }
 }
 
@@ -168,10 +181,11 @@ export default function ProjectShell({
   description,
   githubLink,
   liveLink,
+  figmaLink,
   aboveFold = false,
   images,
 }: ProjectShellProps) {
-  const defaultLayouts = getImageLayouts(images.length as 1 | 2 | 3);
+  const defaultLayouts = getImageLayouts(images.length as 1 | 2 | 3 | 4);
   const layouts = images.map(
     (image, index) => image.layout ?? defaultLayouts[index],
   );
@@ -193,6 +207,17 @@ export default function ProjectShell({
             className={linkClass}
           >
             <GithubLogoIcon size={22} aria-hidden />
+          </Link>
+        ) : null}
+        {figmaLink ? (
+          <Link
+            href={figmaLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title} design in Figma`}
+            className={linkClass}
+          >
+            <FigmaLogoIcon size={22} aria-hidden />
           </Link>
         ) : null}
         {liveLink ? (

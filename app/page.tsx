@@ -11,6 +11,10 @@ import neykorText from "@/public/projects/neykor/Neykor-text.png";
 import StudioHome from "@/public/projects/webuddhist-studio/studio-home.png";
 import StudioProject from "@/public/projects/webuddhist-studio/studio-slide.png";
 import StudioInside from "@/public/projects/webuddhist-studio/studio-inside.png";
+import meditationOnboarding from "@/public/projects/meditation/meditation-1.png";
+import meditationEmotions from "@/public/projects/meditation/meditation-2.png";
+import meditationSession from "@/public/projects/meditation/meditation-3.png";
+import meditationQuotes from "@/public/projects/meditation/meditation-4.png";
 
 export default function Home() {
   return (
@@ -32,8 +36,8 @@ export default function Home() {
           aboveFold
           title="WeBuddhist Web"
           description="A web app for daily Buddhist practice, chants, and a bilingual scripture reader for studying canonical texts."
-          githubLink="https://github.com/OpenPecha/WeBuddhist-app"
-          liveLink="https://webuddhist.org"
+          githubLink="https://github.com/OpenPecha/WeBuddhist"
+          liveLink="https://webuddhist.com/"
           images={[
             { src: webuddhistWebLogo, alt: "WeBuddhist web logo" },
             { src: webuddhistWeb, alt: "WeBuddhist web home screen" },
@@ -81,6 +85,17 @@ export default function Home() {
               src: "/projects/myland/myland.mp4",
               alt: "My Land and My People film preview",
             },
+          ]}
+        />
+        <ProjectShell
+          title="Happiness"
+          description="A meditation app concept that starts from how you feel, then shapes the session around it, guided narration, mood based background sounds, and daily words of happiness."
+          figmaLink="https://www.figma.com/design/yG24Eitfs7ZI5ZtmcumiWK/MeditationApp?node-id=1-36&t=hPhkJCDIiI64zO1F-1"
+          images={[
+            { src: meditationOnboarding, alt: "Meditation onboarding screens", layout: "full" },
+            { src: meditationEmotions, alt: "Meditation feature overview and emotion picker screens", layout: "full" },
+            { src: meditationSession, alt: "Meditation session and background sounds screens", layout: "full" },
+            { src: meditationQuotes, alt: "Word of the Happiness quote card screens", layout: "full" },
           ]}
         />
         <ProjectShell
