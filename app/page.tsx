@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TextLink from "./components/ui/atoms/text-link";
 import ProjectShell from "./components/ui/molecules/project-shell";
 import WritingList from "./components/ui/molecules/writing-list";
 import {
@@ -23,7 +23,11 @@ export default function Home() {
         <p>
           Tashi Delek, I am Tenzin, a software engineer based in India. I am currently working at WeBuddhist. This website is my Digital Garage on the internet, where I share my Crafts and writings about software development.
         </p>
-        <p>You can find me on <Link target="_blank" rel="noopener noreferrer" href="https://x.com/delek101">X</Link>, <Link target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/tenzdelek/">LinkedIn</Link>, or reach me via <Link href="mailto:tibetdelek@gmail.com">email</Link>.</p>
+        <p>
+          You can find me on <TextLink href="https://x.com/delek101">X</TextLink> and{" "}
+          <TextLink href="https://www.linkedin.com/in/tenzdelek/">LinkedIn</TextLink>, or reach me
+          via <TextLink href="mailto:tibetdelek@gmail.com">email</TextLink>.
+        </p>
       </div>
       <div className=" w-fit mb-8">
         <WritingList />

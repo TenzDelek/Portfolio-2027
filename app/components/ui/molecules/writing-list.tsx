@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "@/app/components/ui/atoms/reveal";
 import { formatDate, getAllPosts } from "@/app/lib/posts";
 
-const revealDelays = [60, 120, 180, 240] as const;
+const revealDelays = [0, 60, 120, 180] as const;
 
 export default function WritingList() {
   const posts = getAllPosts();
