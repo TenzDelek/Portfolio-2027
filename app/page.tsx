@@ -19,16 +19,15 @@ export default function Home() {
         <h1 className="font-medium">Tenzin Delek</h1>
         <p className="font-medium leading-none text-gray-1100">Design Engineer</p>
       </header>
-      <div className="reveal delay-60 space-y-4 mb-16 max-w-4xl">
+      <div className="reveal delay-60  space-y-4 mb-8 max-w-4xl">
         <p>
           Tashi Delek, I am Tenzin, a software engineer based in India. I am currently working at WeBuddhist. This website is my Digital Garage on the internet, where I share my Crafts and writings about software development.
         </p>
         <p>You can find me on <Link target="_blank" rel="noopener noreferrer" href="https://x.com/delek101">X</Link>, <Link target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/tenzdelek/">LinkedIn</Link>, or reach me via <Link href="mailto:tibetdelek@gmail.com">email</Link>.</p>
-        <div className=" w-fit">
-          <WritingList />
-        </div>
       </div>
-
+      <div className=" w-fit mb-8">
+        <WritingList />
+      </div>
       <div className="columns-1 gap-x-16 md:columns-2 *:mb-16 *:break-inside-avoid">
 
         <ProjectShell

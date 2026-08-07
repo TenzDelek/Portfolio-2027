@@ -3,9 +3,10 @@ title: Creating a Pre-Commit Hook Using Husky
 summary: Implementing how to use husky for linting the codebase
 date: 2024-07-09
 tags: [Husky]
+medium: https://medium.com/@tibetdelek/creating-pre-commit-using-husky-02c57b3b83a9
 ---
 
-If you have seen repos — mostly from open source — with a folder named `.husky`, you may have wondered what it is.
+If you have seen repos, mostly from open source with a folder named `.husky`, you may have wondered what it is.
 
 The general idea of using Husky is to have a pre-commit hook. A pre-commit, as named, is similar to a middleware: before committing to GitHub, it runs some function (mostly formatting).
 

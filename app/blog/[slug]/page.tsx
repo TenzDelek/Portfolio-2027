@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRightIcon, MediumLogoIcon } from "@phosphor-icons/react/ssr";
 
 import Pill from "@/app/components/ui/atoms/pill";
 import { formatDate, getAllPosts, getPost } from "@/app/lib/posts";
@@ -44,12 +45,24 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
 
       <header className="reveal delay-60 flex flex-col items-start gap-2">
         <h1 className="text-lg font-medium">{post.title}</h1>
-        <time
-          dateTime={post.date}
-          className="font-mono text-[13px] text-gray-900"
-        >
-          {formatDate(post.date)}
-        </time>
+        <div className="flex flex-wrap items-center gap-3">
+          <time
+            dateTime={post.date}
+            className="font-mono text-[13px] text-gray-900"
+          >
+            {formatDate(post.date)}
+          </time>
+          {post.mediumLink ? (
+            <a
+              href={post.mediumLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm font-mono text-[13px] text-gray-900 underline decoration-transparent underline-offset-4 transition-colors duration-150 ease-out outline-gray-1200 outline-offset-4 hover:text-gray-1200 hover:decoration-gray-800 focus-visible:outline-2"
+            >
+              <MediumLogoIcon size={15} aria-hidden /> Medium <ArrowUpRightIcon size={15} aria-hidden />
+            </a>
+          ) : null}
+        </div>
         {post.tags.length > 0 ? (
           <div className="mt-1 flex flex-wrap gap-2">
             {post.tags.map((tag) => (

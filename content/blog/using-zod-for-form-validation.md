@@ -3,6 +3,7 @@ title: Using Zod in a Normal Form Validation in Next.js
 summary: learning how to integrate zod in nextjs for form validation
 date: 2024-07-04
 tags: [Next.js, Zod]
+medium: https://medium.com/@tibetdelek/using-zod-in-a-normal-form-validation-in-next-js-5eb0b5cdfeee
 ---
 
 First of all, if you don't know what Zod is, don't worry, hold on a bit here.
@@ -34,7 +35,7 @@ So we have a form like this:
 </form>
 ```
 
-Here is a typical form. We have values which are coming from a state (structured in an object way — you can make them individually).
+Here is a typical form. We have values which are coming from a state (structured in an object way, you can make them individually).
 
 Now you can see two functions called: `handlechange` and `handlesubmit`. Let's see these two functions one by one.
 

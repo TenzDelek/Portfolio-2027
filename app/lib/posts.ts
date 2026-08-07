@@ -9,6 +9,7 @@ export type PostMeta = {
   summary: string;
   date: string;
   tags: string[];
+  mediumLink?: string;
 };
 
 function readFrontmatter(source: string): Record<string, string> {
@@ -56,6 +57,7 @@ export function getAllPosts(): PostMeta[] {
         summary: fields.summary ?? "",
         date: fields.date ?? "",
         tags: parseList(fields.tags),
+        mediumLink: fields.medium || undefined,
       };
     })
     .sort((a, b) => b.date.localeCompare(a.date));

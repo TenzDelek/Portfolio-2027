@@ -15,7 +15,12 @@ const components = {
       {children}
     </h3>
   ),
-  p: ({ children }) => <p className="my-4 text-gray-1200">{children}</p>,
+
+  p: ({ children }) => (
+    <p className="my-4 text-gray-1200 has-[>img+img]:my-6 has-[>img+img]:grid has-[>img+img]:grid-cols-2 has-[>img+img]:gap-3 has-[>img+img]:[&>img]:my-0 has-[>img+img]:[&>img]:aspect-4/3 has-[>img+img]:[&>img]:object-cover">
+      {children}
+    </p>
+  ),
   a: ({ href, children }) => (
     <Link
       href={href ?? "#"}
@@ -58,7 +63,11 @@ const components = {
   ),
   img: (props) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img {...props} alt={props.alt ?? ""} className="my-6 w-full rounded-xl" />
+    <img
+      {...props}
+      alt={props.alt ?? ""}
+      className="mx-auto my-6 block w-full rounded-sm"
+    />
   ),
 } satisfies MDXComponents;
 
