@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site, siteUrl } from "./lib/site";
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -39,8 +40,6 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    // No `images` key here on purpose — app/opengraph-image.jpg only gets
-    // picked up when this level leaves openGraph.images unset.
     type: "website",
     siteName: site.name,
     title: `${site.name} — ${site.role}`,
@@ -72,7 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-gray-200 text-gray-1200">{children}</body>
+      <body className="min-h-full bg-gray-200 text-gray-1200">{children}
+        <Analytics />
+      </body>
     </html>
   );
 }
