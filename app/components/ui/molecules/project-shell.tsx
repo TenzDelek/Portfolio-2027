@@ -89,7 +89,7 @@ function ProjectMediaContent({
         sizes="(min-width: 768px) 160px, 128px"
         placeholder="blur"
         loading={loading}
-        className="w-32 drop-shadow-lg md:w-40"
+        className="w-32 drop-shadow-xs md:w-40"
       />
     );
   }
