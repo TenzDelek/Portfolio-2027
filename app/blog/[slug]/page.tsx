@@ -5,13 +5,12 @@ import { ArrowUpRightIcon, MediumLogoIcon } from "@phosphor-icons/react/ssr";
 
 import Pill from "@/app/components/ui/atoms/pill";
 import { formatDate, getAllPosts, getPost } from "@/app/lib/posts";
+import { site, siteUrl } from "@/app/lib/site";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
-// Allow new posts in dev (and on-demand in prod) without restarting the server.
-// Unknown slugs still 404 via getPost → notFound().
 export const dynamicParams = true;
 
 export async function generateMetadata({
@@ -22,8 +21,30 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: `${post.title} — Tenzin Delek`,
+    title: post.title,
     description: post.summary,
+    keywords: post.tags,
+    authors: [{ name: site.name, url: siteUrl }],
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.summary,
+      url: `${siteUrl}/blog/${post.slug}`,
+      siteName: site.name,
+      locale: "en_US",
+      publishedTime: post.date || undefined,
+      authors: [site.name],
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.summary,
+      creator: site.twitterHandle,
+    },
   };
 }
 
@@ -34,8 +55,27 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
 
   const { default: Content } = await import(`@/content/blog/${slug}.md`);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date || undefined,
+    dateModified: post.date || undefined,
+    keywords: post.tags.join(", "),
+    image: `${siteUrl}/blog/${post.slug}/opengraph-image/cover`,
+    url: `${siteUrl}/blog/${post.slug}`,
+    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
+    author: { "@type": "Person", name: site.name, url: siteUrl },
+    publisher: { "@type": "Person", name: site.name, url: siteUrl },
+  };
+
   return (
     <main className="mx-auto w-full max-w-2xl px-6 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link
         href="/"
         className="reveal mb-2 inline-block rounded-sm text-gray-900 transition-[color,transform] duration-150 ease-out outline-gray-1200 outline-offset-4 hover:text-gray-1200 focus-visible:outline-2 active:scale-[0.98]"

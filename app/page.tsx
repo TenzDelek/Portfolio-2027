@@ -1,6 +1,7 @@
 import TextLink from "./components/ui/atoms/text-link";
 import ProjectShell from "./components/ui/molecules/project-shell";
 import WritingList from "./components/ui/molecules/writing-list";
+import { site, siteUrl, socialProfiles } from "./lib/site";
 import {
   meditation,
   monlam,
@@ -13,15 +14,33 @@ import {
 } from "./lib/project-images";
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.name,
+    jobTitle: site.role,
+    description: site.bio,
+    email: `mailto:${site.email}`,
+    url: siteUrl,
+    image: `${siteUrl}/opengraph-image.jpg`,
+    sameAs: socialProfiles,
+    worksFor: { "@type": "Organization", name: "WeBuddhist", url: "https://webuddhist.com/" },
+    address: { "@type": "PostalAddress", addressCountry: "IN" },
+  };
+
   return (
     <main className="mx-auto w-full  px-6 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className="reveal mb-4 flex flex-col items-start">
         <h1 className="font-medium">Tenzin Delek</h1>
         <p className="font-medium leading-none text-gray-1100">Design Engineer</p>
       </header>
       <div className="reveal delay-60  space-y-4 mb-8 max-w-4xl">
         <p>
-          Tashi Delek, I am Tenzin, a software engineer based in India. I am currently working at WeBuddhist. This website is my Digital Garage on the internet, where I share my Crafts and writings about software development.
+          I am Tenzin, a software engineer based in India. I am currently working at WeBuddhist. This website is my Digital Garage on the internet, where I share my Crafts and writings about my Journey in Tech and Life.
         </p>
         <p>
           You can find me on <TextLink href="https://x.com/delek101">X</TextLink> and{" "}
