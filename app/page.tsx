@@ -3,6 +3,7 @@ import ProjectShell from "./components/ui/molecules/project-shell";
 import WritingList from "./components/ui/molecules/writing-list";
 import { site, siteUrl, socialProfiles } from "./lib/site";
 import {
+  buddhistCreators,
   meditation,
   monlam,
   neykor,
@@ -63,6 +64,17 @@ export default function Home() {
             { src: webuddhistWeb.logo, alt: "WeBuddhist web logo" },
             { src: webuddhistWeb.home, alt: "WeBuddhist web home screen" },
             { src: webuddhistWeb.textReader, alt: "WeBuddhist web text reader" },
+          ]}
+        />
+        <ProjectShell
+          title="Buddhist Creators"
+          description="The home of a global network of creators carrying the Dharma to the digital age, with the convention, the awards and nominations, and a leaderboard of the most followed creators."
+          githubLink="https://github.com/WeBuddhist/Buddhist-Creator-Web"
+          liveLink="https://buddhistcreators.com"
+          images={[
+            { src: buddhistCreators.convention, alt: "Buddhist Creators Convention 2027 landing page", layout: "full" },
+            { src: buddhistCreators.awards, alt: "Buddhist Creators awards nomination page with the gold medal", layout: "full" },
+            { src: buddhistCreators.leaderboard, alt: "Buddhist Creators leaderboard with the podium cards", layout: "full" },
           ]}
         />
         <ProjectShell

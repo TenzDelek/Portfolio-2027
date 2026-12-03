@@ -19,6 +19,9 @@ import tibcatDashboard from "@/public/projects/tibcat/tibcat-dashboard.png";
 import monlamTranslate from "@/public/projects/monlam/monlam-translate.png";
 import monlamKeyboard from "@/public/projects/monlam/monlam-keyboard.png";
 import monlamExtension from "@/public/projects/monlam/monlam-extension.png";
+import creatorsConvention from "@/public/projects/buddhist-creators/creators-convention.webp";
+import creatorsAwards from "@/public/projects/buddhist-creators/creators-awards.webp";
+import creatorsLeaderboard from "@/public/projects/buddhist-creators/creators-leaderboard.webp";
 
 export const translation = {
   logo: translationLogo,
@@ -40,6 +43,12 @@ export const webuddhistStudio = {
   home: studioHome,
   inside: studioInside,
   project: studioSlide,
+};
+
+export const buddhistCreators = {
+  convention: creatorsConvention,
+  awards: creatorsAwards,
+  leaderboard: creatorsLeaderboard,
 };
 
 export const neykor = {
