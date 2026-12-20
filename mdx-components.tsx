@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
+import { cn } from "@/app/lib/utils";
 
 const components = {
   h1: ({ children }) => (
@@ -60,6 +61,46 @@ const components = {
   ),
   strong: ({ children }) => (
     <strong className="font-medium text-gray-1200">{children}</strong>
+  ),
+  table: ({ children }) => (
+    <div className="my-6 overflow-x-auto rounded-xl border border-gray-600">
+      <table className="w-full border-collapse text-[14px] leading-snug">
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ children }) => (
+    <thead className="bg-gray-300 text-gray-1100">{children}</thead>
+  ),
+  tbody: ({ children }) => (
+    <tbody className="[&>tr:not(:last-child)]:border-b [&>tr:not(:last-child)]:border-gray-600 [&>tr:last-child]:bg-gray-alpha-100">
+      {children}
+    </tbody>
+  ),
+  tr: ({ children }) => <tr>{children}</tr>,
+  // MDX turns GFM column alignment (`---:`) into `style={{ textAlign }}`.
+  th: ({ children, style }) => (
+    <th
+      className={cn(
+        "px-4 py-2.5 text-left text-[13px] font-medium whitespace-nowrap",
+        style?.textAlign === "right" && "text-right",
+        style?.textAlign === "center" && "text-center",
+      )}
+    >
+      {children}
+    </th>
+  ),
+  td: ({ children, style }) => (
+    <td
+      className={cn(
+        "px-4 py-2.5 align-top text-gray-1200",
+        style?.textAlign === "right" &&
+          "text-right font-mono text-[13px] tabular-nums",
+        style?.textAlign === "center" && "text-center",
+      )}
+    >
+      {children}
+    </td>
   ),
   img: (props) => (
     // eslint-disable-next-line @next/next/no-img-element
