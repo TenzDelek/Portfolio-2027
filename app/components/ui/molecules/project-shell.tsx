@@ -14,14 +14,20 @@ export type ProjectMedia =
     kind?: "image";
     src: StaticImageData;
     alt: string;
-    layout?: "icon" | "hero" | "full";
+    layout?: MediaLayout;
   }
   | {
     kind: "video";
     src: string;
     alt: string;
-    layout?: "icon" | "hero" | "full";
+    layout?: MediaLayout;
   };
+
+/**
+ * icon: small centred mark; hero: oversized peek; full: full width of the project;
+ * grid: half width, tiled two per row (the default when a project has more than four items).
+ */
+export type MediaLayout = "icon" | "hero" | "full" | "grid";
 
 /** @deprecated Use ProjectMedia */
 export type ProjectImage = Extract<ProjectMedia, { kind?: "image" }>;
@@ -33,11 +39,13 @@ type ProjectShellProps = {
   liveLink?: string;
   figmaLink?: string;
   aboveFold?: boolean;
-  images:
-  | [ProjectMedia]
-  | [ProjectMedia, ProjectMedia]
-  | [ProjectMedia, ProjectMedia, ProjectMedia]
-  | [ProjectMedia, ProjectMedia, ProjectMedia, ProjectMedia];
+  /**
+   * Renders the project across the full page width, outside the two column masonry,
+   * with its media tiled two per row. Meant for the lead project.
+   */
+  featured?: boolean;
+  /** One to eight items. Up to four stack or pair as before; five or more tile in a two column grid. */
+  images: [ProjectMedia, ...ProjectMedia[]];
 };
 
 const revealDelays = [60, 120, 180, 240] as const;
@@ -55,10 +63,12 @@ function ProjectMediaContent({
   media,
   layout,
   loading,
+  featured = false,
 }: {
   media: ProjectMedia;
-  layout: "icon" | "hero" | "full";
+  layout: MediaLayout;
   loading?: "eager" | "lazy";
+  featured?: boolean;
 }) {
   if (media.kind === "video") {
     const videoClass =
@@ -90,6 +100,23 @@ function ProjectMediaContent({
         placeholder="blur"
         loading={loading}
         className="w-32 drop-shadow-xs md:w-40"
+      />
+    );
+  }
+
+  if (layout === "grid") {
+    return (
+      <Image
+        src={media.src}
+        alt={media.alt}
+        sizes={
+          featured
+            ? "(min-width: 768px) calc(50vw - 32px), calc(100vw - 80px)"
+            : "(min-width: 768px) 288px, calc(100vw - 80px)"
+        }
+        placeholder="blur"
+        loading={loading}
+        className="h-auto w-full rounded-lg"
       />
     );
   }
@@ -126,17 +153,24 @@ function ProjectMediaCell({
   delayClass,
   className,
   eager,
+  featured = false,
 }: {
   media: ProjectMedia;
-  layout: "icon" | "hero" | "full";
+  layout: MediaLayout;
   delay: number;
   delayClass: string;
   className?: string;
   eager: boolean;
+  featured?: boolean;
 }) {
   const loading = eager ? "eager" : undefined;
   const cell = (
-    <ProjectMediaContent media={media} layout={layout} loading={loading} />
+    <ProjectMediaContent
+      media={media}
+      layout={layout}
+      loading={loading}
+      featured={featured}
+    />
   );
 
   const cellClass =
@@ -150,7 +184,13 @@ function ProjectMediaCell({
           "relative min-h-96 overflow-hidden rounded-xl bg-gray-300",
           className,
         )
-        : cn("rounded-xl bg-gray-300 p-1 sm:p-3", className);
+        : layout === "grid"
+          ? cn(
+            // Centre the image so a shorter screenshot sits level with its row partner.
+            "flex items-center rounded-xl bg-gray-300 p-1 sm:p-3",
+            className,
+          )
+          : cn("rounded-xl bg-gray-300 p-1 sm:p-3", className);
 
   return eager ? (
     <div className={cn("reveal", delayClass, cellClass)}>{cell}</div>
@@ -161,9 +201,7 @@ function ProjectMediaCell({
   );
 }
 
-function getImageLayouts(
-  count: 1 | 2 | 3 | 4,
-): ("icon" | "hero" | "full")[] {
+function getImageLayouts(count: number): MediaLayout[] {
   switch (count) {
     case 1:
       return ["full"];
@@ -173,6 +211,8 @@ function getImageLayouts(
       return ["icon", "hero", "full"];
     case 4:
       return ["full", "full", "full", "full"];
+    default:
+      return Array.from({ length: count }, () => "grid");
   }
 }
 
@@ -183,16 +223,21 @@ export default function ProjectShell({
   liveLink,
   figmaLink,
   aboveFold = false,
+  featured = false,
   images,
 }: ProjectShellProps) {
-  const defaultLayouts = getImageLayouts(images.length as 1 | 2 | 3 | 4);
+  const defaultLayouts = featured
+    ? images.map((): MediaLayout => "grid")
+    : getImageLayouts(images.length);
   const layouts = images.map(
     (image, index) => image.layout ?? defaultLayouts[index],
   );
   const allFull = layouts.every((layout) => layout === "full");
   const useTwoColumnGrid = images.length > 1 && !allFull;
   const hasWideImage =
-    !allFull && (images.length === 1 || images.length === 3);
+    !allFull &&
+    (images.length === 1 || images.length === 3) &&
+    layouts[images.length - 1] !== "grid";
 
   const header = (
     <>
@@ -257,9 +302,10 @@ export default function ProjectShell({
             key={media.alt}
             media={media}
             layout={layouts[index]}
-            delay={revealDelays[index]}
-            delayClass={revealDelayClasses[index]}
+            delay={revealDelays[Math.min(index, revealDelays.length - 1)]}
+            delayClass={revealDelayClasses[Math.min(index, revealDelayClasses.length - 1)]}
             eager={aboveFold}
+            featured={featured}
             className={hasWideImage && index === images.length - 1 ? "md:col-span-2" : undefined}
           />
         ))}

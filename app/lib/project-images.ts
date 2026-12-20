@@ -22,6 +22,14 @@ import monlamExtension from "@/public/projects/monlam/monlam-extension.png";
 import creatorsConvention from "@/public/projects/buddhist-creators/creators-convention.webp";
 import creatorsAwards from "@/public/projects/buddhist-creators/creators-awards.webp";
 import creatorsLeaderboard from "@/public/projects/buddhist-creators/creators-leaderboard.webp";
+import createSignin from "@/public/projects/webuddhist-create/create-signin.webp";
+import createHome from "@/public/projects/webuddhist-create/create-home.webp";
+import createCanvas from "@/public/projects/webuddhist-create/create-canvas.webp";
+import createFeatures from "@/public/projects/webuddhist-create/create-features.webp";
+import createSkills from "@/public/projects/webuddhist-create/create-skills.webp";
+import createScript from "@/public/projects/webuddhist-create/create-script.webp";
+import createStory from "@/public/projects/webuddhist-create/create-story.webp";
+import createFooter from "@/public/projects/webuddhist-create/create-footer.webp";
 
 export const translation = {
   logo: translationLogo,
@@ -49,6 +57,17 @@ export const buddhistCreators = {
   convention: creatorsConvention,
   awards: creatorsAwards,
   leaderboard: creatorsLeaderboard,
+};
+
+export const webuddhistCreate = {
+  signin: createSignin,
+  home: createHome,
+  canvas: createCanvas,
+  features: createFeatures,
+  skills: createSkills,
+  script: createScript,
+  story: createStory,
+  footer: createFooter,
 };
 
 export const neykor = {

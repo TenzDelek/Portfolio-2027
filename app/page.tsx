@@ -10,6 +10,7 @@ import {
   tibcat,
   translation,
   webuddhistApp,
+  webuddhistCreate,
   webuddhistStudio,
   webuddhistWeb,
 } from "./lib/project-images";
@@ -52,10 +53,29 @@ export default function Home() {
       <div className=" w-fit mb-8">
         <WritingList />
       </div>
+      <div className="mb-16">
+        <ProjectShell
+          featured
+          aboveFold
+          title="WeBuddhist Create"
+          description="A creator studio for Buddhist teachings: search the WeBuddhist library for passages, write a story from them scene by scene with every quote cited, and publish it to every network from one place."
+          githubLink="https://github.com/WeBuddhist/WeBuddhist-Create"
+          liveLink="https://create.webuddhist.com/"
+          images={[
+            { src: webuddhistCreate.signin, alt: "WeBuddhist Create sign in page with Google and Apple sign in" },
+            { src: webuddhistCreate.home, alt: "WeBuddhist Create home with the four tool cards and the publishing accounts" },
+            { src: webuddhistCreate.canvas, alt: "WeBuddhist Create landing page canvas with the library, script, schedule and publish panels" },
+            { src: webuddhistCreate.features, alt: "WeBuddhist Create feature cards for citations, stories, skills and publishing" },
+            { src: webuddhistCreate.skills, alt: "WeBuddhist Create write page with the skills menu open" },
+            { src: webuddhistCreate.script, alt: "WeBuddhist Create story plan for a script about greed and anger" },
+            { src: webuddhistCreate.story, alt: "WeBuddhist Create story section explaining ask, scene by scene and skills" },
+            { src: webuddhistCreate.footer, alt: "WeBuddhist Create closing section with the Mahavagga quote and illustrated creators" },
+          ]}
+        />
+      </div>
       <div className="columns-1 gap-x-16 md:columns-2 *:mb-16 *:break-inside-avoid">
 
         <ProjectShell
-          aboveFold
           title="WeBuddhist Web"
           description="A web app for daily Buddhist practice, chants, and a bilingual scripture reader for studying canonical texts."
           githubLink="https://github.com/OpenPecha/WeBuddhist"
