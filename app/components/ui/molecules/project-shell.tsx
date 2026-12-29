@@ -44,7 +44,7 @@ type ProjectShellProps = {
    * with its media tiled two per row. Meant for the lead project.
    */
   featured?: boolean;
-  /** One to eight items. Up to four stack or pair as before; five or more tile in a two column grid. */
+  /** One or more items. Up to four stack or pair as before; five or more tile in a two column grid. */
   images: [ProjectMedia, ...ProjectMedia[]];
 };
 

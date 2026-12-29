@@ -70,6 +70,8 @@ export default function Home() {
             { src: webuddhistCreate.script, alt: "WeBuddhist Create story plan for a script about greed and anger" },
             { src: webuddhistCreate.story, alt: "WeBuddhist Create story section explaining ask, scene by scene and skills" },
             { src: webuddhistCreate.footer, alt: "WeBuddhist Create closing section with the Mahavagga quote and illustrated creators" },
+            { src: webuddhistCreate.worktable, alt: "WeBuddhist Create landing page styled as a green cutting mat worktable with a passage, a script and a storyboard pinned to it" },
+            { src: webuddhistCreate.tools, alt: "WeBuddhist Create how it works section with four illustrated cards for citations, stories, publishing and video editing" },
           ]}
         />
       </div>

@@ -30,6 +30,8 @@ import createSkills from "@/public/projects/webuddhist-create/create-skills.webp
 import createScript from "@/public/projects/webuddhist-create/create-script.webp";
 import createStory from "@/public/projects/webuddhist-create/create-story.webp";
 import createFooter from "@/public/projects/webuddhist-create/create-footer.webp";
+import createWorktable from "@/public/projects/webuddhist-create/create-worktable.webp";
+import createTools from "@/public/projects/webuddhist-create/create-tools.webp";
 
 export const translation = {
   logo: translationLogo,
@@ -68,6 +70,8 @@ export const webuddhistCreate = {
   script: createScript,
   story: createStory,
   footer: createFooter,
+  worktable: createWorktable,
+  tools: createTools,
 };
 
 export const neykor = {
